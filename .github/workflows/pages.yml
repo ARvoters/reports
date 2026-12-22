@@ -23,14 +23,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _site
-          cp index.html robots.txt CNAME sitemap.xml _site/
+          # Every pushed file is served (WO 2026-12-13-W2-C_v1 P8, MUST #423): the whole tree but git's own folders.
+          # Held in ct-engine as special/plain_pages/reports_pages_workflow.yml; ciflas_site_push.first_push writes it.
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C _site
           # The logos (WO 2026-10-04-O_v1): copied byte for byte, never rewritten.
           # The election pages were taken down by WO 2026-10-11-W1-C_v1.
-          cp -r assets _site/
           for f in assets/arvoters-logo.png assets/arvoters-logo-dark.png sitemap.xml; do
             cmp "$f" "_site/$f"
           done
-          find . -maxdepth 1 -regextype posix-extended -regex './[0-9a-f]{32}\.txt' -exec cp {} _site/ \;
           test "$(ls _site/*.txt | wc -l)" -eq 2
           YEAR=$(TZ=America/Chicago date +%Y)
           sed -i "s/__YEAR__/${YEAR}/" _site/index.html
