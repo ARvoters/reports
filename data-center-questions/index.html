@@ -65,7 +65,17 @@ a.report{text-decoration:underline}
 .q li{margin:.55rem 0;padding:.45rem .8rem;border-left:3px solid var(--gold);background:var(--box)}
 .gain,.cost{display:block;font-size:.95rem}
 nav.contents ul{padding-left:1.1rem}
-@media print{nav.contents,header.site nav{display:none}.q li{break-inside:avoid}body{font-size:11pt}}
+.tools{position:absolute;top:8px;right:max(8px,calc(50% - 23rem + 8px));display:flex}
+.tool{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--muted);
+background:none;border:0;border-radius:6px;cursor:pointer}
+.tool:hover{color:var(--navy)}
+.tool:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tool svg{width:20px;height:20px}
+@media print{:root{--ink:#202124;--muted:#5f6368;--link:#1a5fb4;--navy:#1a2b4a;--gold:#c9a227;--rule:#dfe3e8;--band:#eef1f5;--bg:#fff;--box:#fff}
+nav.contents,header.site nav,.tools{display:none}.q li,.q>p{break-inside:avoid}h2,h3{break-after:avoid}
+h2.part,h3{break-before:page}h2.part+h3{break-before:auto}
+body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;padding-top:.35rem}.q li{margin:.25rem 0;padding:.15rem .6rem}
+.gain,.cost{display:inline;font-size:inherit}@page{margin:.7in}}
 </style>
 </head>
 <body>
@@ -75,7 +85,8 @@ nav.contents ul{padding-left:1.1rem}
 </header>
 <main>
 <h1 data-compare="no">Data Centers in Arkansas: Questions a Council or Quorum Court Can Ask</h1>
-<p class="dates" data-compare="no">Page last updated December 22, 2026</p>
+<p class="dates" data-compare="no">Page last updated December 23, 2026</p>
+<div class="tools" data-compare="no"><a class="tool" href="arkansas-data-center-questions.pdf" download="arkansas-data-center-questions.pdf" aria-label="Download PDF" title="Download PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a><button class="tool" type="button" onclick="window.print()" aria-label="Print" title="Print"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button></div>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;About this document. I am Ken Dolan, DPhil, MCSE, a systems engineer who has spent most of my career in the energy industry, and the publisher of ARvoters.com (ARVOTERS LLC), a nonpartisan Arkansas civic-information site. I am writing for Arkansas, not for any party or side. This document offers options with trade-offs, not requirements or recommendations, and it is not legal advice. It is built from the public records of the Arkansas communities that have already acted on data centers, named in the provenance section. Its main weakness I state plainly: we do not know any particular community's local laws, contracts or utility tariffs, so every question here needs checking against your own. No company or government paid for this document, and ARVOTERS LLC has no financial relationship with any developer, utility or government named in it.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;This is not legal advice. It offers options with trade-offs, not recommendations. Each body's own attorney drafts its terms. Nothing here takes a position for or against any project.</p>
 <nav class="contents" aria-label="Contents" data-compare="no"><h2>Contents</h2>
@@ -117,7 +128,7 @@ nav.contents ul{padding-left:1.1rem}
 <li>Which promises are written into an ordinance or a contract, and which live only in a letter or a statement at a meeting? (Options under K1 to K3.)</li>
 <li>What happens to the building, the site, and the tax structure if the tenant leaves in year eight? (Options under J3 to J6 and G8.)</li>
 </ul>
-<h2 id="s3">PART ONE: THE CORE QUESTIONS</h2>
+<h2 id="s3" class="part">PART ONE: THE CORE QUESTIONS</h2>
 <h3 id="s4">A. Who is on the other side of the table</h3>
 <p><strong>Why we ask.</strong> The name on a slide and the name on a contract often belong to different companies. Only the company that signs can be held to a promise, and only its assets stand behind it. Tracing ownership up to the parent shows who would answer if the signer could not pay.</p>
 <section class="q" id="A1"><p><strong>A1.</strong> What is the full legal name of the entity that will sign, and where is it organized?</p>
@@ -450,7 +461,7 @@ nav.contents ul{padding-left:1.1rem}
 <li>(a) Ask staff for a short note on other realistic uses. <span class="gain"><strong>Gains:</strong> a baseline for comparison.</span> <span class="cost"><strong>Costs:</strong> it is a forecast.</span></li>
 <li>(b) Leave it out. <span class="gain"><strong>Gains:</strong> saves time.</span> <span class="cost"><strong>Costs:</strong> no comparison on the record.</span></li>
 </ul></section>
-<h2 id="s13">SUPPLEMENT 1: LAND USE</h2>
+<h2 id="s13" class="part">SUPPLEMENT 1: LAND USE</h2>
 <p><strong>Why we ask.</strong> A city with zoning, a county that regulates its unincorporated areas, and a county without zoning each hold different tools. Which questions fit depends on which tools this body holds. Knowing that first avoids asking for something the body has no power to require.</p>
 <h3 id="s14">Start here: which approvals does this body hold?</h3>
 <section class="q" id="E7"><p><strong>E7.</strong> (A city with zoning.) Which approvals does this city hold for this project: a rezoning, a conditional use, a site plan, a building permit?</p>
@@ -555,7 +566,7 @@ nav.contents ul{padding-left:1.1rem}
 <li>(c) Both an average and a maximum. <span class="gain"><strong>Gains:</strong> covers steady and sudden sound.</span> <span class="cost"><strong>Costs:</strong> more to measure and enforce.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: a single decibel number with no location, no time of day and no baseline.</p>
-<h2 id="s17">SUPPLEMENT 2: ELECTRIC SUPPLY</h2>
+<h2 id="s17" class="part">SUPPLEMENT 2: ELECTRIC SUPPLY</h2>
 <p><strong>Why we ask.</strong> Electric load is the largest technical fact about a data center, and who pays for new lines and plants is the largest money question. Who sets the rates depends on who owns the utility. The state Public Service Commission does not regulate a utility that a city owns. A body can still ask what the utility plans, and it can ask for the answer in writing.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Twelve Arkansas communities provide their own electricity: Jonesboro, Benton, Bentonville, Conway, Siloam Springs, Osceola, Clarksville, Prescott, Hope, North Little Rock, West Memphis and Paragould. In those places, ask the city or its utility board who sets the rate and who approves a special contract.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Some local instruments in this state say, in their own words, that they do not regulate matters within the Public Service Commission's authority. The provenance section names them.</p>
@@ -636,7 +647,7 @@ nav.contents ul{padding-left:1.1rem}
 <li>(b) Review substations as part of the site plan, with the same setbacks. <span class="gain"><strong>Gains:</strong> one review.</span> <span class="cost"><strong>Costs:</strong> utility facilities may fall outside local authority; counsel can say.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: the statement that the company pays its own way, with no list naming which upgrade costs are directly assigned.</p>
-<h2 id="s19">SUPPLEMENT 3: WATER</h2>
+<h2 id="s19" class="part">SUPPLEMENT 3: WATER</h2>
 <p><strong>Why we ask.</strong> Water use depends mostly on the cooling design, so the design question comes first. Once the design is settled, the water estimate means something and can be compared with other sites. Drought rules then determine which customers are curtailed first when the available supply runs short.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Some local instruments in this state set terms on cooling methods. The provenance section names them.</p>
 <h3 id="s20">D. Water and wastewater</h3>
@@ -692,7 +703,7 @@ nav.contents ul{padding-left:1.1rem}
 <li>(a) Bar wells as the main cooling source. <span class="gain"><strong>Gains:</strong> protects groundwater.</span> <span class="cost"><strong>Costs:</strong> may rule out sites without public water.</span></li>
 <li>(b) Allow wells, with baseline and later testing of nearby wells. <span class="gain"><strong>Gains:</strong> flexibility.</span> <span class="cost"><strong>Costs:</strong> testing costs and a way to resolve claims.</span></li>
 </ul></section>
-<h2 id="s21">PROVENANCE: THE ARKANSAS RECORDS THIS DOCUMENT IS BUILT FROM</h2>
+<h2 id="s21" class="part">PROVENANCE: THE ARKANSAS RECORDS THIS DOCUMENT IS BUILT FROM</h2>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Ordinances adopted, by date. Each is a public record.</p>
 <ul>
 <li><strong>City of Little Rock, Pulaski County.</strong> Ordinance No. 22,784, adopted June 2, 2026. Sets standards for data centers, including terms on cooling methods.</li>
