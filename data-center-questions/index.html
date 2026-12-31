@@ -68,12 +68,19 @@ nav.contents ul{padding-left:1.1rem}
 .tools{position:absolute;top:8px;right:max(8px,calc(50% - 23rem + 8px));display:flex}
 .tool{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--muted);
 background:none;border:0;border-radius:6px;cursor:pointer}
-.tool:hover{color:var(--navy)}
-.tool:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tool{touch-action:manipulation}.tool[hidden],.one-line{display:none}
+a.tool:hover,a.tool:focus{outline:none}
+@media (hover:hover){.tool:hover{color:var(--link)}}
+.tool:focus-visible,a.tool:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .tool svg{width:20px;height:20px}
+.tools .tool{width:48px;height:48px;color:var(--ink)}.tools .tool svg{width:27px;height:27px}
+main>h2,main>h3{padding-right:96px}
+.st{display:flex;position:relative;width:max-content;height:44px;margin:-44px 0 .3rem auto}
 @media print{:root{--ink:#202124;--muted:#5f6368;--link:#1a5fb4;--navy:#1a2b4a;--gold:#c9a227;--rule:#dfe3e8;--band:#eef1f5;--bg:#fff;--box:#fff}
-nav.contents,header.site nav,.tools{display:none}.q li,.q>p{break-inside:avoid}h2,h3{break-after:avoid}
-h2.part,h3{break-before:page}h2.part+h3{break-before:auto}
+nav.contents,header.site nav,.tools,.st{display:none}main>h2,main>h3{padding-right:0}.q li,.q>p{break-inside:avoid}h2,h3{break-after:avoid}
+h2.part,h3{break-before:page}h2.part+.st+h3{break-before:auto}
+.one main>:not(h1,.dates,.one-line,.on){display:none}.one .one-line{display:block;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+.one main>.first{break-before:auto}.one footer.site{break-before:avoid;break-inside:avoid;margin-top:.6rem;padding-bottom:0}
 body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;padding-top:.35rem}.q li{margin:.25rem 0;padding:.15rem .6rem}
 .gain,.cost{display:inline;font-size:inherit}@page{margin:.7in}}
 </style>
@@ -85,9 +92,9 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 </header>
 <main>
 <h1 data-compare="no">Data Centers in Arkansas: Questions a Council or Quorum Court Can Ask</h1>
-<p class="dates" data-compare="no">Page last updated December 23, 2026</p>
-<div class="tools" data-compare="no"><a class="tool" href="arkansas-data-center-questions.pdf" download="arkansas-data-center-questions.pdf" aria-label="Download PDF" title="Download PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a><button class="tool" type="button" onclick="window.print()" aria-label="Print" title="Print"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button></div>
-<p><span class="arrow" aria-hidden="true">→</span>&nbsp;About this document. I am Ken Dolan, DPhil, MCSE, a systems engineer who has spent most of my career in the energy industry, and the publisher of ARvoters.com (ARVOTERS LLC), a nonpartisan Arkansas civic-information site. I am writing for Arkansas, not for any party or side. This document offers options with trade-offs, not requirements or recommendations, and it is not legal advice. It is built from the public records of the Arkansas communities that have already acted on data centers, named in the provenance section. Its main weakness I state plainly: we do not know any particular community's local laws, contracts or utility tariffs, so every question here needs checking against your own. No company or government paid for this document, and ARVOTERS LLC has no financial relationship with any developer, utility or government named in it.</p>
+<p class="dates" data-compare="no">Page last updated December 30, 2026</p>
+<div class="tools" data-compare="no"><a class="tool" href="arkansas-data-center-questions.pdf" download="arkansas-data-center-questions.pdf" aria-label="Download the whole document (PDF)" title="Download the whole document (PDF)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a><button class="tool only-print" type="button" hidden aria-label="Print the whole document" title="Print the whole document"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button></div>
+<p><span class="arrow" aria-hidden="true">→</span>&nbsp;About this document. The author is a doctoral-level risk scientist and systems engineer who has spent most of a career in the energy industry, and the publisher of ARvoters.com (ARVOTERS LLC), a nonpartisan Arkansas civic-information site. The author writes for Arkansas, not for any party or side. This document offers options with trade-offs, not requirements or recommendations, and it is not legal advice. It is built from the public records of the Arkansas communities that have already acted on data centers, named in the provenance section. The author states its main weakness plainly: we do not know any particular community's local laws, contracts or utility tariffs, so every question here needs checking against your own. No company or government paid for this document, and ARVOTERS LLC has no financial relationship with any developer, utility or government named in it.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;This is not legal advice. It offers options with trade-offs, not recommendations. Each body's own attorney drafts its terms. Nothing here takes a position for or against any project.</p>
 <nav class="contents" aria-label="Contents" data-compare="no"><h2>Contents</h2>
 <ul>
@@ -113,14 +120,14 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li><a href="#s20">D. Water and wastewater</a></li>
 <li><a href="#s21">PROVENANCE: THE ARKANSAS RECORDS THIS DOCUMENT IS BUILT FROM</a></li>
 </ul></nav>
-<h2 id="s1">How to use this</h2>
+<h2 id="s1">How to use this</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <ul>
 <li>Each question is numbered, so a body can adopt it, drop it or cite it in a motion without restating it.</li>
 <li>Each group opens with why we ask. Each question then lists two to four options, and each option states what it gains and what it costs.</li>
 <li>The options are not ranked, and none of them is a requirement. A body may pick one, combine them or set them all aside.</li>
 <li>The provenance section, at the end, names the Arkansas ordinances this document is built from. They are not a recommended set. The options here state plain gains and costs only.</li>
 </ul>
-<h2 id="s2">If you have five minutes, ask these five</h2>
+<h2 id="s2">If you have five minutes, ask these five</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <ul>
 <li>Who signs, and does the parent company stand behind the signature? (Options under A1 to A3.)</li>
 <li>Which costs to serve this project are paid by the project, and which are spread across everyone else's utility bill? (Options under C4 to C7 and C11.)</li>
@@ -128,8 +135,8 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>Which promises are written into an ordinance or a contract, and which live only in a letter or a statement at a meeting? (Options under K1 to K3.)</li>
 <li>What happens to the building, the site, and the tax structure if the tenant leaves in year eight? (Options under J3 to J6 and G8.)</li>
 </ul>
-<h2 id="s3" class="part">PART ONE: THE CORE QUESTIONS</h2>
-<h3 id="s4">A. Who is on the other side of the table</h3>
+<h2 id="s3" class="part">PART ONE: THE CORE QUESTIONS</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
+<h3 id="s4">A. Who is on the other side of the table</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> The name on a slide and the name on a contract often belong to different companies. Only the company that signs can be held to a promise, and only its assets stand behind it. Tracing ownership up to the parent shows who would answer if the signer could not pay.</p>
 <section class="q" id="A1"><p><strong>A1.</strong> What is the full legal name of the entity that will sign, and where is it organized?</p>
 <ul>
@@ -174,7 +181,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(c) If no answer comes, record that it was asked and not answered, with the date. <span class="gain"><strong>Gains:</strong> the gap itself is on the record.</span> <span class="cost"><strong>Costs:</strong> the question stays open.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: a well-known brand named in conversation while the signature line carries an unfamiliar company formed within the last year.</p>
-<h3 id="s5">B. Confidentiality</h3>
+<h3 id="s5">B. Confidentiality</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Site searches are often kept private at first, and that is common practice in economic development. The terms of that privacy decide what members may later tell the people they serve. Reading those terms before anyone signs avoids a promise of silence that outlasts its purpose.</p>
 <section class="q" id="B1"><p><strong>B1.</strong> Which specific documents and facts are covered, and which are expressly not?</p>
 <ul>
@@ -218,7 +225,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(c) Accept one blanket claim over the whole submission. <span class="gain"><strong>Gains:</strong> fastest.</span> <span class="cost"><strong>Costs:</strong> nothing in it can be checked or published.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: the explanation that confidentiality is routine practice, offered in place of the document itself.</p>
-<h3 id="s6">G. Taxes, incentives and the fiscal case</h3>
+<h3 id="s6">G. Taxes, incentives and the fiscal case</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> A building's construction cost is not the tax it pays. Each taxing body, such as the county, the city, the school district, the library and the fire district, collects a different share in different years. A year-by-year schedule shows which bodies gain revenue, which ones give revenue up, and when each change takes effect.</p>
 <section class="q" id="G1"><p><strong>G1.</strong> What is the estimated assessed value at full build with no abatement, and what does that produce for the county, city, school district, library and fire?</p>
 <ul>
@@ -267,7 +274,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(c) No clawback, with a shorter abatement instead. <span class="gain"><strong>Gains:</strong> less to enforce.</span> <span class="cost"><strong>Costs:</strong> less leverage if targets are missed.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: a capital investment figure presented so that it reads as tax revenue.</p>
-<h3 id="s7">H. Jobs</h3>
+<h3 id="s7">H. Jobs</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s7"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Job counts mean different things to different people. Asking how a job is counted, before asking for the number, makes the figure comparable with other projects. The counting rule also decides whether a clawback can be enforced later.</p>
 <section class="q" id="H1"><p><strong>H1.</strong> How many permanent positions at full build, by job title and pay band?</p>
 <ul>
@@ -308,7 +315,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Ask for the ratio and the comparison. <span class="gain"><strong>Gains:</strong> an outside check on the estimate.</span> <span class="cost"><strong>Costs:</strong> other sites may differ in size and design.</span></li>
 <li>(b) Leave it out. <span class="gain"><strong>Gains:</strong> a shorter list.</span> <span class="cost"><strong>Costs:</strong> no benchmark.</span></li>
 </ul></section>
-<h3 id="s8">I. Roads, fire and public services</h3>
+<h3 id="s8">I. Roads, fire and public services</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Some costs of a large facility land on roads, fire departments and other public services. Those public costs are real even when a fiscal impact study omits them. Asking about them before approval lets a body decide who pays while the terms are still open to negotiation.</p>
 <section class="q" id="I1"><p><strong>I1.</strong> Which road improvements are required, at what cost, paid by whom, and maintained by whom?</p>
 <ul>
@@ -338,7 +345,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) A written plan made a permit condition. <span class="gain"><strong>Gains:</strong> enforceable.</span> <span class="cost"><strong>Costs:</strong> may raise construction cost.</span></li>
 <li>(b) A plan taken as a statement of intent. <span class="gain"><strong>Gains:</strong> flexible.</span> <span class="cost"><strong>Costs:</strong> not enforceable.</span></li>
 </ul></section>
-<h3 id="s9">J. Term, transfer and end of life</h3>
+<h3 id="s9">J. Term, transfer and end of life</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s9"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> A promise may end when the property is sold to a new owner. Knowing whether each promise runs with the land shows how long it will actually last. Planning for the eventual end of the building's useful life costs less before construction than after the facility closes.</p>
 <section class="q" id="J1"><p><strong>J1.</strong> What is the term of each commitment, and does each run with the land or only with the current owner?</p>
 <ul>
@@ -374,8 +381,8 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Ask for the design life of the building, its power systems and its cooling systems, stated separately. <span class="gain"><strong>Gains:</strong> shows when major work may come.</span> <span class="cost"><strong>Costs:</strong> these are estimates.</span></li>
 <li>(b) Ask for a list of the company's retired or sold sites and what happened to each. <span class="gain"><strong>Gains:</strong> a track record.</span> <span class="cost"><strong>Costs:</strong> a young company may have none.</span></li>
 </ul></section>
-<p><span class="arrow" aria-hidden="true">→</span>&nbsp;A data center can become obsolete almost as fast as it goes up. Upgrades extend its life for a while, but the chips get smaller and hotter and the platforms move on; it does what technology always does. Large buildouts like these are often balance-sheet moves by very large companies, and they can end well before the contract term runs out: permitting trouble, community opposition, limits on infrastructure, water or power, fast changes in technology and strategy, or simply buildings too specialized to reuse. When that happens, it is often easier for the owner to write the site off than to sell it, and turn it back to the community to deal with. That is my professional judgment from a career in systems engineering and the energy industry. The questions that follow are written so a community can test it against any proposal in front of it.</p>
-<h3 id="s10">K. Which promises are binding</h3>
+<p><span class="arrow" aria-hidden="true">→</span>&nbsp;A data center can become obsolete almost as fast as it goes up. Upgrades extend its life for a while, but the chips get smaller and hotter and the platforms move on; it does what technology always does. Large buildouts like these are often balance-sheet moves by very large companies, and they can end well before the contract term runs out: permitting trouble, community opposition, limits on infrastructure, water or power, fast changes in technology and strategy, or simply buildings too specialized to reuse. When that happens, it is often easier for the owner to write the site off than to sell it, and turn it back to the community to deal with. That is the author's professional judgment from a career in systems engineering and the energy industry. The questions that follow are written so a community can test it against any proposal in front of it.</p>
+<h3 id="s10">K. Which promises are binding</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s10"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Every other answer in this document depends on this one. A promise in an ordinance, a contract or a permit condition can be enforced. A promise in a letter or a public statement usually cannot, so it helps to know which form each promise takes.</p>
 <section class="q" id="K1"><p><strong>K1.</strong> For each commitment, name the instrument that carries it: ordinance, contract, permit condition, memorandum, letter, or a statement at a meeting.</p>
 <ul>
@@ -405,7 +412,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(b) Rely on general law. <span class="gain"><strong>Gains:</strong> no drafting.</span> <span class="cost"><strong>Costs:</strong> slower and costlier when used.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: a memorandum described as a commitment when its own text says it creates no binding obligation.</p>
-<h3 id="s11">L. Your own process</h3>
+<h3 id="s11">L. Your own process</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s11"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> A body's own record is what a court or a voter reads later. A complete record shows what document was before the body, who reviewed it, and when the final opportunity to add conditions closed.</p>
 <section class="q" id="L1"><p><strong>L1.</strong> What document is before this body today, and is it signed by anyone?</p>
 <ul>
@@ -433,7 +440,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Ask counsel for a list of such records and a view on whether they are open. <span class="gain"><strong>Gains:</strong> clarity before a request arrives.</span> <span class="cost"><strong>Costs:</strong> legal time.</span></li>
 <li>(b) Ask the private parties to file copies with the clerk. <span class="gain"><strong>Gains:</strong> one place for the record.</span> <span class="cost"><strong>Costs:</strong> they may decline, or file only part.</span></li>
 </ul></section>
-<h3 id="s12">M. Your own side of the table</h3>
+<h3 id="s12">M. Your own side of the table</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s12"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Asking the applicant is half the work, and the other half is the body's own position. A walk-away point written before the next meeting is easier to hold than one formed in the room. Written advice from the body's own utility, schools, water system and fire chief adds views the applicant does not control.</p>
 <section class="q" id="M1"><p><strong>M1.</strong> Do we have independent technical review, or are we relying on the applicant's consultants?</p>
 <ul>
@@ -461,9 +468,9 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Ask staff for a short note on other realistic uses. <span class="gain"><strong>Gains:</strong> a baseline for comparison.</span> <span class="cost"><strong>Costs:</strong> it is a forecast.</span></li>
 <li>(b) Leave it out. <span class="gain"><strong>Gains:</strong> saves time.</span> <span class="cost"><strong>Costs:</strong> no comparison on the record.</span></li>
 </ul></section>
-<h2 id="s13" class="part">SUPPLEMENT 1: LAND USE</h2>
+<h2 id="s13" class="part">SUPPLEMENT 1: LAND USE</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s13"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> A city with zoning, a county that regulates its unincorporated areas, and a county without zoning each hold different tools. Which questions fit depends on which tools this body holds. Knowing that first avoids asking for something the body has no power to require.</p>
-<h3 id="s14">Start here: which approvals does this body hold?</h3>
+<h3 id="s14">Start here: which approvals does this body hold?</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s14"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <section class="q" id="E7"><p><strong>E7.</strong> (A city with zoning.) Which approvals does this city hold for this project: a rezoning, a conditional use, a site plan, a building permit?</p>
 <ul>
 <li>(a) Handle the project under existing zoning. <span class="gain"><strong>Gains:</strong> no new rules, and the outcome is predictable.</span> <span class="cost"><strong>Costs:</strong> existing rules may not address generators, cooling equipment or substations.</span></li>
@@ -483,7 +490,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(b) Adopt county-wide rules for large facilities. <span class="gain"><strong>Gains:</strong> covers the gaps.</span> <span class="cost"><strong>Costs:</strong> a larger legal and political step; counsel can say what state law allows.</span></li>
 <li>(c) Seek terms by contract when the applicant asks the county for something, such as an abatement or a road. <span class="gain"><strong>Gains:</strong> flexible.</span> <span class="cost"><strong>Costs:</strong> reaches only projects that ask.</span></li>
 </ul></section>
-<h3 id="s15">E. Land, zoning and what the approval covers</h3>
+<h3 id="s15">E. Land, zoning and what the approval covers</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s15"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> An approval has edges, and the edges matter more than the presentation. Stating what the approval covers, in numbers and on a map, keeps a later phase from arriving as a surprise.</p>
 <section class="q" id="E1"><p><strong>E1.</strong> Who owns the parcels today, and what options, contracts or easements are recorded?</p>
 <ul>
@@ -522,7 +529,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Write them as permit conditions. <span class="gain"><strong>Gains:</strong> enforceable.</span> <span class="cost"><strong>Costs:</strong> drafting time, and changes need an amendment.</span></li>
 <li>(b) Accept them as statements of intent. <span class="gain"><strong>Gains:</strong> flexible.</span> <span class="cost"><strong>Costs:</strong> not enforceable.</span></li>
 </ul></section>
-<h3 id="s16">F. Noise</h3>
+<h3 id="s16">F. Noise</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s16"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Most noise disputes after opening trace back to a limit written without a baseline or without a place to measure. Cooling equipment and generators can run for long hours, and a single decibel figure may not capture low-pitched sound. How sound is measured matters as much as the limit itself.</p>
 <section class="q" id="F1"><p><strong>F1.</strong> Has a baseline study of existing conditions been done? By whom, where, and at what hours?</p>
 <ul>
@@ -566,11 +573,11 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(c) Both an average and a maximum. <span class="gain"><strong>Gains:</strong> covers steady and sudden sound.</span> <span class="cost"><strong>Costs:</strong> more to measure and enforce.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: a single decibel number with no location, no time of day and no baseline.</p>
-<h2 id="s17" class="part">SUPPLEMENT 2: ELECTRIC SUPPLY</h2>
+<h2 id="s17" class="part">SUPPLEMENT 2: ELECTRIC SUPPLY</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s17"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Electric load is the largest technical fact about a data center, and who pays for new lines and plants is the largest money question. Who sets the rates depends on who owns the utility. The state Public Service Commission does not regulate a utility that a city owns. A body can still ask what the utility plans, and it can ask for the answer in writing.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Twelve Arkansas communities provide their own electricity: Jonesboro, Benton, Bentonville, Conway, Siloam Springs, Osceola, Clarksville, Prescott, Hope, North Little Rock, West Memphis and Paragould. In those places, ask the city or its utility board who sets the rate and who approves a special contract.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Some local instruments in this state say, in their own words, that they do not regulate matters within the Public Service Commission's authority. The provenance section names them.</p>
-<h3 id="s18">C. Electricity</h3>
+<h3 id="s18">C. Electricity</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s18"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <section class="q" id="C1"><p><strong>C1.</strong> What is contracted peak demand in megawatts at full build, and the ramp schedule year by year?</p>
 <ul>
 <li>(a) Ask for peak demand and the ramp in a table by year. <span class="gain"><strong>Gains:</strong> the body can plan for grid and tax effects.</span> <span class="cost"><strong>Costs:</strong> forecasts change.</span></li>
@@ -647,10 +654,10 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(b) Review substations as part of the site plan, with the same setbacks. <span class="gain"><strong>Gains:</strong> one review.</span> <span class="cost"><strong>Costs:</strong> utility facilities may fall outside local authority; counsel can say.</span></li>
 </ul></section>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Sign the answer may be incomplete: the statement that the company pays its own way, with no list naming which upgrade costs are directly assigned.</p>
-<h2 id="s19" class="part">SUPPLEMENT 3: WATER</h2>
+<h2 id="s19" class="part">SUPPLEMENT 3: WATER</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s19"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><strong>Why we ask.</strong> Water use depends mostly on the cooling design, so the design question comes first. Once the design is settled, the water estimate means something and can be compared with other sites. Drought rules then determine which customers are curtailed first when the available supply runs short.</p>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Some local instruments in this state set terms on cooling methods. The provenance section names them.</p>
-<h3 id="s20">D. Water and wastewater</h3>
+<h3 id="s20">D. Water and wastewater</h3><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s20"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <section class="q" id="D1"><p><strong>D1.</strong> What is the cooling design (air-cooled, closed-loop liquid, evaporative, hybrid), and is it fixed by contract or subject to change?</p>
 <ul>
 <li>(a) Air-cooled. <span class="gain"><strong>Gains:</strong> little water.</span> <span class="cost"><strong>Costs:</strong> more electricity and more fan noise.</span></li>
@@ -703,7 +710,7 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 <li>(a) Bar wells as the main cooling source. <span class="gain"><strong>Gains:</strong> protects groundwater.</span> <span class="cost"><strong>Costs:</strong> may rule out sites without public water.</span></li>
 <li>(b) Allow wells, with baseline and later testing of nearby wells. <span class="gain"><strong>Gains:</strong> flexibility.</span> <span class="cost"><strong>Costs:</strong> testing costs and a way to resolve claims.</span></li>
 </ul></section>
-<h2 id="s21" class="part">PROVENANCE: THE ARKANSAS RECORDS THIS DOCUMENT IS BUILT FROM</h2>
+<h2 id="s21" class="part">PROVENANCE: THE ARKANSAS RECORDS THIS DOCUMENT IS BUILT FROM</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="s21"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;Ordinances adopted, by date. Each is a public record.</p>
 <ul>
 <li><strong>City of Little Rock, Pulaski County.</strong> Ordinance No. 22,784, adopted June 2, 2026. Sets standards for data centers, including terms on cooling methods.</li>
@@ -720,14 +727,34 @@ body{font-size:10pt;line-height:1.35}main{max-width:none}.q{margin:.6rem 0;paddi
 </ul>
 <p><span class="arrow" aria-hidden="true">→</span>&nbsp;On city-owned utilities: Arkansas Bureau of Legislative Research, nuclear feasibility study, July 24, 2026, page 389.</p>
 <p class="sources-line"><strong>Sources:</strong> the adopted and proposed ordinances named above, the county notice and recap they cite, and the Arkansas Bureau of Legislative Research study of July 24, 2026. Each is a public record.</p>
-<h2>ARvoters reports on places named here</h2>
+<p class="court-line">This report does not rely on any court opinion, order, or filing that it does not cite — whether pending, published, or prospective — even one that may relate, directly, indirectly, or by implication, to its subject. Where this report cites a court record, it reports what that record says and takes no position on who is right.</p>
+<h2 id="reports">ARvoters reports on places named here</h2><span class="st" data-compare="no"><button class="tool only-print" type="button" hidden aria-label="Print this section" title="Print this section" aria-describedby="reports"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg></button><a class="tool" href="#top" aria-label="Return to top" title="Return to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8M6 13l6-6 6 6M4 3h16"/></svg></a></span>
 <ul class="reports">
 <li>Carroll County: <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/carroll-county/carroll-county_o.pdf" target="_top" aria-label="Carroll County Overview">Overview</a> · <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/carroll-county/carroll-county_a.pdf" target="_top" aria-label="Carroll County Analysis">Analysis</a></li>
 <li>Fayetteville: <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/fayetteville/fayetteville_o.pdf" target="_top" aria-label="Fayetteville Overview">Overview</a> · <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/fayetteville/fayetteville_a.pdf" target="_top" aria-label="Fayetteville Analysis">Analysis</a></li>
 <li>Independence County: <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/independence-county/independence-county_o.pdf" target="_top" aria-label="Independence County Overview">Overview</a> · <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/independence-county/independence-county_a.pdf" target="_top" aria-label="Independence County Analysis">Analysis</a></li>
 <li>Pulaski County: <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/pulaski-county/pulaski-county_o.pdf" target="_top" aria-label="Pulaski County Overview">Overview</a> · <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/pulaski-county/pulaski-county_a.pdf" target="_top" aria-label="Pulaski County Analysis">Analysis</a></li>
 <li>Russellville: <a class="report" href="https://fbrssqcgqpwstibfdwkb.supabase.co/storage/v1/object/public/SpecialReports/ai-data-centers-ar/russellville/russellville_o.pdf" target="_top" aria-label="Russellville Overview">Overview</a></li>
-</ul>
+</ul><script>(function(){
+var r=document.documentElement,m=document.querySelector('main'),b=document.querySelectorAll('.only-print'),t,i;
+if(!m||typeof window.print!=='function')return;
+var p=document.createElement('p'),s=document.createElement('strong'),a=document.createElement('a');
+p.className='one-line';a.href=a.textContent='https://reports.arvoters.com/data-center-questions/';
+p.append('Section printed: ',s,document.createElement('br'),'From: ',a,document.createElement('br'),'Not legal advice.');
+m.querySelector('h1').after(p);
+function clear(){clearTimeout(t);r.classList.remove('one');
+m.querySelectorAll(':scope>.on').forEach(function(e){e.classList.remove('on','first')})}
+function done(){if(!r.classList.contains('one'))return;
+if(matchMedia('(pointer:coarse)').matches){clearTimeout(t);t=setTimeout(clear,60000)}else clear()}
+function one(h){clear();var e=h,stop=h.tagName==='H2'?'h2':'h2,h3';
+do{e.classList.add('on');e=e.nextElementSibling}while(e&&!e.matches(stop));
+h.classList.add('first');s.textContent=h.textContent;r.classList.add('one');window.print()}
+for(i=0;i<b.length;i++){b[i].hidden=false;b[i].addEventListener('click',function(){var g=this.parentNode;
+if(g.className==='st')one(g.previousElementSibling);else{clear();window.print()}})}
+['pointerdown','touchstart','keydown'].forEach(function(n){addEventListener(n,clear,{passive:true})});
+addEventListener('afterprint',done);
+matchMedia('print').addListener(function(q){if(!q.matches)done()});
+})()</script>
 </main>
 <footer class="site" data-compare="no"><p>For informational purposes only; not legal advice  |  © 2026 ARVOTERS LLC.  All rights reserved.  | <a href="https://arvoters.com">ARvoters.com</a></p></footer>
 </body>
